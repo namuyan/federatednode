@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y gnupg2 && \
     net-tools iputils-ping telnet lynx locales && \
     curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py && python3.6 get-pip.py && rm get-pip.py && \
     mv /usr/local/bin/pip /usr/bin/pip3 && \
+    apt-get upgrade -y && \
     ln -sf /usr/bin/python3.6 /usr/bin/python3 && ln -sf /usr/bin/python3.6m /usr/bin/python3m
 
 
