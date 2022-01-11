@@ -1,12 +1,12 @@
-FROM ubuntu:bionic
+FROM ubuntu:focal
 
 MAINTAINER Monaparty Developers <webmaster@monaparty.me>
 
 # Install common dependencies
 RUN apt-get update && apt-get install -y gnupg2 && \
     apt-key adv --keyserver keyserver.ubuntu.com --recv f23c5a6cf475977595c89f51ba6932366a755776 && \
-    echo "deb http://ppa.launchpad.net/deadsnakes/ppa/ubuntu bionic main" > /etc/apt/sources.list.d/python.list && \
-    echo "deb-src http://ppa.launchpad.net/deadsnakes/ppa/ubuntu bionic main" >> /etc/apt/sources.list.d/python.list && \
+    echo "deb http://ppa.launchpad.net/deadsnakes/ppa/ubuntu focal main" > /etc/apt/sources.list.d/python.list && \
+    echo "deb-src http://ppa.launchpad.net/deadsnakes/ppa/ubuntu focal main" >> /etc/apt/sources.list.d/python.list && \
     apt-get update && apt-get install -y apt-utils ca-certificates wget curl git mercurial \
     python3.6 python3.6-dev python3-distutils \
     build-essential vim unzip software-properties-common sudo gettext-base \
