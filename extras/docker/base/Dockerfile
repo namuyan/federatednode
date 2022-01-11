@@ -2,6 +2,8 @@ FROM ubuntu:focal
 
 MAINTAINER Monaparty Developers <webmaster@monaparty.me>
 
+ENV DEBIAN_FRONTEND noninteractive
+
 # Install common dependencies
 RUN apt-get update && apt-get install -y gnupg2 && \
     apt-key adv --keyserver keyserver.ubuntu.com --recv f23c5a6cf475977595c89f51ba6932366a755776 && \
