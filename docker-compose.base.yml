@@ -1,43 +1,47 @@
 version: '2'
 
 services:
-  monacoin:
-    extends:
-      file: docker-compose.tmpl.yml
-      service: bitcoin-base-mainnet
+#  monacoin:
+#    extends:
+#      file: docker-compose.tmpl.yml
+#      service: bitcoin-base-mainnet
 
-  monacoin-testnet:
-    extends:
-      file: docker-compose.tmpl.yml
-      service: bitcoin-base-testnet
+#  monacoin-testnet:
+#    extends:
+#      file: docker-compose.tmpl.yml
+#      service: bitcoin-base-testnet
 
   indexd:
     extends:
       file: docker-compose.tmpl.yml
       service: indexd-base-mainnet
+    network_mode: host
 
-  indexd-testnet:
-    extends:
-      file: docker-compose.tmpl.yml
-      service: indexd-base-testnet
+#  indexd-testnet:
+#    extends:
+#      file: docker-compose.tmpl.yml
+#      service: indexd-base-testnet
 
   counterparty:
     extends:
       file: docker-compose.tmpl.yml
       service: counterparty-base-mainnet
-    links:
-      - monacoin
-      - indexd
+#    links:
+#      - monacoin
+#      - indexd
+    image: monaparty-counterparty-server:fix
+    build: ./docker/counterparty-fix
+    network_mode: host
 
-  counterparty-testnet:
-    extends:
-      file: docker-compose.tmpl.yml
-      service: counterparty-base-testnet
-    links:
-      - monacoin-testnet
-      - indexd-testnet
+#  counterparty-testnet:
+#    extends:
+#      file: docker-compose.tmpl.yml
+#      service: counterparty-base-testnet
+#    links:
+#      - monacoin-testnet
+#      - indexd-testnet
 
 volumes:
-  bitcoin-data:
+#  bitcoin-data:
   indexd-data:
   counterparty-data:

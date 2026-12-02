@@ -1,0 +1,28 @@
+services:
+  mongodb:
+    extends:
+      file: docker-compose.tmpl.yml
+      service: mongodb-base
+
+  redis:
+    extends:
+      file: docker-compose.tmpl.yml
+      service: redis-base
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  counterblock:
+    extends:
+      file: docker-compose.tmpl.yml
+      service: counterblock-base-mainnet
+    image: monaparty-counterblock:fix
+    build: ./docker/counterblock-fix
+    network_mode: host
+    depends_on:
+      - mongodb
+      - redis
+      - counterparty
+
+volumes:
+  counterblock-data:
+  mongodb-data:

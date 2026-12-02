@@ -42,3 +42,10 @@ nosetests.xml
 # Auto-created data dir
 data
 
+/src/
+/data/
+/.env
+/config/**/*.conf
+/config/**/*.env
+!/config/**/*.default
+.venv/
