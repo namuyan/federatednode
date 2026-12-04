@@ -94,6 +94,7 @@ example.com {
 
 - `counterblock/setup.py` の `flask`、`pillow`、`lxml`、`ipfshttpclient` の版を、イメージに入っているものに下げています（`setup-cb-api.sh`）。
 - `ipfshttpclient` 0.4.13 を、新しい kubo に対応させるため、派生イメージでパッチしています（`docker/counterblock-fix`）。
+- `monaparty/indexd-server:latest`（2020-10-01 ビルド）は、アドレスの検索範囲が高さ 2,500,000 までに固定されていて、それより後の UTXO・取引を返しません（`get_unspent_txouts`、`search_raw_transactions`、counterblock の `get_chain_address_info` などが空になる）。派生イメージで 25,000,000 に広げています（`docker/indexd-fix`。`monaparty/indexd-server` の `c24102d` と同じ変更）。索引の取り直しは要りません。既に動かしている場合は `dc build indexd && dc up -d indexd` で入れ替えます。
 - **`pillow 3.2.0` には既知の脆弱性があります。** 外部の IPFS データを扱うため、公開する場合は注意してください。
 
 ## ライセンス・元のリポジトリ
